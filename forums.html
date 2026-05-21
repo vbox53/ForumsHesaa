@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>NEXORA — forums</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=VT323&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="shared.css"/>
+  <style>
+/* ═══════════════════════════
+   FORUMS PAGE STYLES
+═══════════════════════════ */
+
+/* Topbar */
+.topbar{position:fixed;top:0;left:0;right:0;height:52px;background:rgba(4,1,10,.94);border-bottom:1px solid rgba(139,47,201,.42);display:flex;align-items:center;padding:0 16px;gap:14px;z-index:500;backdrop-filter:blur(16px);}
+.logo-wrap{display:flex;flex-direction:column;flex-shrink:0;line-height:1;}
+.logo-text{font-family:'Orbitron',sans-serif;font-size:.9rem;font-weight:900;color:transparent;background:linear-gradient(135deg,#a855f7,#d946ef);-webkit-background-clip:text;background-clip:text;letter-spacing:.28em;}
+.logo-sub{font-size:.48rem;color:rgba(124,58,237,.5);letter-spacing:.4em;font-family:'VT323',monospace;}
+.tp-div{width:1px;height:22px;background:rgba(139,47,201,.42);flex-shrink:0;}
+.tp-nav{display:flex;gap:2px;flex:1;}
+.tn-btn{padding:6px 11px;border-radius:3px;color:rgba(124,58,237,.65);font-size:.63rem;letter-spacing:.07em;border:1px solid transparent;transition:all .2s;font-family:'Share Tech Mono',monospace;text-decoration:none;}
+.tn-btn:hover,.tn-btn.active{background:rgba(139,47,201,.14);border-color:rgba(139,47,201,.28);color:#d8b4fe;}
+.tp-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.tp-profile{display:flex;align-items:center;gap:8px;padding:4px 10px 4px 5px;background:rgba(22,8,48,.7);border:1px solid rgba(139,47,201,.42);border-radius:3px;}
+.tp-av{width:28px;height:28px;border-radius:2px;background:linear-gradient(135deg,#2d1154,#8b2fc9);border:1px solid rgba(139,47,201,.42);display:flex;align-items:center;justify-content:center;font-size:.82rem;font-family:'Orbitron',sans-serif;font-weight:700;color:#d8b4fe;overflow:hidden;flex-shrink:0;background-size:cover;background-position:center;}
+.tp-name{font-size:.68rem;color:#d8b4fe;}
+.tp-status{font-size:.54rem;color:#22c55e;display:flex;align-items:center;gap:3px;}
+.status-dot{width:5px;height:5px;border-radius:50%;background:#22c55e;box-shadow:0 0 5px #22c55e;}
+.crt{position:fixed;inset:0;z-index:9990;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(139,47,201,.012) 2px,rgba(139,47,201,.012) 4px);}
+.vignette{position:fixed;inset:0;z-index:9989;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,rgba(4,1,10,.65) 100%);}
+#nx-dot{position:fixed;width:10px;height:10px;border-radius:50%;background:var(--theme-accent,#d946ef);box-shadow:0 0 10px var(--theme-accent,#d946ef),0 0 24px var(--theme-accent,#d946ef);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);top:-100px;left:-100px;transition:background .4s,box-shadow .4s;}
+#nx-ring{position:fixed;width:32px;height:32px;border-radius:50%;border:1.5px solid rgba(217,70,239,.6);pointer-events:none;z-index:9998;transform:translate(-50%,-50%);top:-100px;left:-100px;}
+
+/* Theme layer */
+#themeLayer{position:fixed;inset:0;z-index:1;pointer-events:none;transition:opacity .6s,background .6s;opacity:0;}
+#themeLayer.show{opacity:1;}
+
+/* Layout */
+.forums-layout{display:grid;grid-template-columns:220px 1fr;min-height:100vh;padding-top:52px;position:relative;z-index:10;}
+
+/* Sidebar */
+.forums-sidebar{border-right:1px solid rgba(139,47,201,.3);background:rgba(4,1,10,.7);backdrop-filter:blur(10px);padding:14px 10px;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto;}
+.sb-section{font-family:'Orbitron',sans-serif;font-size:.52rem;color:rgba(124,58,237,.45);letter-spacing:.22em;padding:10px 10px 5px;margin-top:4px;}
+.cat-btn{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 12px;border-radius:3px;width:100%;
+  color:rgba(124,58,237,.65);font-size:.68rem;letter-spacing:.07em;
+  border:1px solid transparent;background:transparent;
+  transition:all .22s;font-family:'Share Tech Mono',monospace;
+  cursor:pointer;position:relative;text-align:left;
+}
+.cat-btn:hover,.cat-btn.active{background:rgba(139,47,201,.12);border-color:rgba(139,47,201,.25);color:#d8b4fe;}
+.cat-btn.active::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:2px;background:linear-gradient(180deg,var(--theme-accent,#8b2fc9),var(--theme-accent2,#d946ef));border-radius:1px;}
+.cat-icon{font-size:.9rem;flex-shrink:0;}
+.cat-count{margin-left:auto;font-size:.55rem;color:rgba(124,58,237,.4);}
+
+/* Main */
+.forums-main{padding:16px;min-height:calc(100vh - 52px);}
+
+/* Category banner */
+.cat-banner{
+  border-radius:4px;padding:20px 22px 18px;margin-bottom:16px;
+  position:relative;overflow:hidden;
+  border:1px solid var(--theme-border,rgba(139,47,201,.42));
+  background:var(--theme-bg,rgba(11,4,23,.85));
+  transition:all .4s;
+}
+.cat-banner::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--theme-accent,#8b2fc9),var(--theme-accent2,#d946ef),transparent);}
+.cat-banner-glow{position:absolute;top:-30px;right:-30px;width:140px;height:140px;border-radius:50%;opacity:.15;pointer-events:none;transition:background .4s;background:var(--theme-accent,#8b2fc9);}
+.cb-icon{font-size:2rem;margin-bottom:8px;display:block;}
+.cb-name{font-family:'Orbitron',sans-serif;font-size:.9rem;font-weight:700;color:var(--theme-accent,#f0abfc);letter-spacing:.18em;margin-bottom:4px;}
+.cb-desc{font-size:.7rem;color:rgba(124,58,237,.6);line-height:1.6;}
+
+/* Create post box */
+.create-box{background:rgba(11,4,23,.88);border:1px solid rgba(139,47,201,.35);border-radius:4px;margin-bottom:14px;overflow:hidden;position:relative;}
+.create-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--theme-accent,#8b2fc9),transparent);}
+.create-head{font-family:'Orbitron',sans-serif;font-size:.6rem;font-weight:700;color:var(--theme-accent,#8b2fc9);letter-spacing:.22em;padding:11px 14px 9px;border-bottom:1px solid rgba(139,47,201,.15);display:flex;align-items:center;gap:7px;}
+.create-body{padding:12px 14px;}
+.create-row{display:flex;align-items:center;gap:9px;margin-bottom:9px;}
+.cp-av{width:34px;height:34px;border-radius:2px;background:linear-gradient(135deg,#2d1154,#8b2fc9);border:1px solid rgba(139,47,201,.42);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;overflow:hidden;background-size:cover;background-position:center;}
+input,textarea,select{background:rgba(22,8,48,.85);border:1px solid rgba(139,47,201,.42);border-radius:3px;color:#d8b4fe;font-family:'Share Tech Mono',monospace;font-size:.8rem;padding:9px 12px;width:100%;outline:none;transition:border-color .2s;}
+input:focus,textarea:focus,select:focus{border-color:var(--theme-accent,#8b2fc9);box-shadow:0 0 12px rgba(139,47,201,.18);}
+input::placeholder,textarea::placeholder{color:rgba(124,58,237,.35);}
+.cp-foot{display:flex;align-items:center;gap:8px;margin-top:9px;}
+.cp-select{flex:1;}
+.img-preview{display:none;margin-bottom:8px;}
+.img-preview img{max-height:120px;border-radius:3px;border:1px solid rgba(139,47,201,.42);object-fit:cover;}
+.img-preview-close{background:none;border:none;color:rgba(239,68,68,.5);font-size:.8rem;cursor:pointer;margin-left:6px;}
+.cp-attach{padding:8px 12px;background:rgba(139,47,201,.12);border:1px solid rgba(139,47,201,.35);border-radius:3px;color:#d8b4fe;font-family:'Share Tech Mono',monospace;font-size:.68rem;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.cp-attach:hover{background:rgba(139,47,201,.22);border-color:#8b2fc9;}
+.cp-submit{padding:9px 20px;background:linear-gradient(135deg,var(--theme-accent,#8b2fc9),var(--theme-accent2,#d946ef));border:none;border-radius:3px;color:#fdf4ff;font-family:'Orbitron',sans-serif;font-size:.62rem;font-weight:700;letter-spacing:.12em;cursor:pointer;box-shadow:0 0 14px rgba(139,47,201,.3);transition:all .22s;}
+.cp-submit:hover{box-shadow:0 0 22px rgba(217,70,239,.5);}
+
+/* Filter bar */
+.filter-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.feed-title{font-family:'Orbitron',sans-serif;font-size:.65rem;color:var(--theme-accent,#8b2fc9);letter-spacing:.2em;}
+.filters{display:flex;gap:5px;}
+.filter-btn{padding:4px 12px;border-radius:3px;background:rgba(22,8,48,.7);border:1px solid rgba(139,47,201,.3);color:rgba(124,58,237,.65);font-family:'Share Tech Mono',monospace;font-size:.6rem;cursor:pointer;transition:all .2s;}
+.filter-btn.active,.filter-btn:hover{background:var(--theme-accent,#8b2fc9);border-color:var(--theme-accent,#8b2fc9);color:white;}
+
+/* Post card */
+.post-card{background:rgba(11,4,23,.8);border:1px solid rgba(139,47,201,.35);border-radius:4px;margin-bottom:10px;overflow:hidden;position:relative;transition:border-color .22s,box-shadow .22s;animation:postIn .25s ease both;}
+@keyframes postIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.post-card:hover{border-color:var(--theme-accent,rgba(139,47,201,.7));box-shadow:0 0 18px rgba(139,47,201,.1);}
+.post-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--theme-accent,#8b2fc9),transparent);opacity:.35;}
+.pc-head{display:flex;align-items:center;gap:9px;padding:12px 14px 7px;}
+.pc-av{width:34px;height:34px;border-radius:2px;background:linear-gradient(135deg,#2d1154,#8b2fc9);border:1px solid rgba(139,47,201,.42);display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0;overflow:hidden;background-size:cover;background-position:center;}
+.pc-user{font-size:.7rem;color:var(--theme-accent,#a855f7);font-weight:600;}
+.pc-cat{font-size:.56rem;color:var(--theme-accent,#8b2fc9);background:rgba(139,47,201,.13);border:1px solid rgba(139,47,201,.28);border-radius:2px;padding:2px 8px;margin-left:4px;}
+.pc-time{font-size:.56rem;color:rgba(124,58,237,.45);margin-left:auto;}
+.pc-del{background:none;border:none;color:rgba(239,68,68,.35);font-size:.75rem;cursor:pointer;padding:0 0 0 6px;transition:color .2s;}
+.pc-del:hover{color:#ef4444;}
+.pc-title{padding:0 14px 5px;font-size:.88rem;color:#f0abfc;font-family:'Orbitron',sans-serif;font-weight:600;line-height:1.4;}
+.pc-body{padding:0 14px 10px;font-size:.74rem;color:rgba(124,58,237,.75);line-height:1.65;}
+.pc-img{padding:0 14px 10px;}
+.pc-img img{max-width:100%;max-height:300px;border-radius:4px;border:1px solid rgba(139,47,201,.35);object-fit:cover;cursor:pointer;transition:box-shadow .2s;}
+.pc-img img:hover{box-shadow:0 0 20px rgba(139,47,201,.4);}
+.pc-foot{display:flex;gap:6px;padding:8px 14px;border-top:1px solid rgba(139,47,201,.1);}
+.pc-action{padding:5px 12px;background:transparent;border:1px solid rgba(139,47,201,.22);border-radius:3px;color:rgba(124,58,237,.65);font-size:.62rem;font-family:'Share Tech Mono',monospace;transition:all .2s;cursor:pointer;}
+.pc-action:hover{border-color:var(--theme-accent,#8b2fc9);color:#d8b4fe;}
+.pc-action.liked{border-color:#ec4899;color:#ec4899;}
+
+/* Comments */
+.comments-section{padding:10px 14px 12px;border-top:1px solid rgba(139,47,201,.08);background:rgba(8,2,18,.4);}
+.comment-item{display:flex;gap:8px;margin-bottom:8px;animation:postIn .2s ease both;}
+.cm-av{width:26px;height:26px;border-radius:2px;background:linear-gradient(135deg,#2d1154,#8b2fc9);display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;border:1px solid rgba(139,47,201,.35);}
+.cm-user{font-size:.6rem;color:#a855f7;margin-bottom:2px;}
+.cm-text{font-size:.7rem;color:rgba(124,58,237,.75);line-height:1.5;}
+.cm-input-row{display:flex;gap:7px;margin-top:8px;}
+.cm-inp{flex:1;padding:6px 10px;font-size:.72rem;}
+.cm-send{padding:6px 14px;background:linear-gradient(135deg,#8b2fc9,#d946ef);border:none;border-radius:3px;color:white;font-size:.65rem;font-family:'Share Tech Mono',monospace;cursor:pointer;white-space:nowrap;}
+
+/* Feed empty */
+.feed-empty{text-align:center;padding:50px 20px;color:rgba(124,58,237,.35);font-size:.78rem;line-height:2.2;}
+.feed-empty-icon{display:block;font-size:2.5rem;margin-bottom:10px;opacity:.3;}
+
+/* Fullscreen image overlay */
+.img-overlay{position:fixed;inset:0;z-index:9995;background:rgba(4,1,10,.95);display:flex;align-items:center;justify-content:center;backdrop-filter:blur(14px);}
+.img-overlay img{max-width:90vw;max-height:88vh;object-fit:contain;border-radius:4px;border:1px solid rgba(139,47,201,.4);}
+.img-overlay-close{position:absolute;top:16px;right:16px;background:rgba(139,47,201,.3);border:1px solid rgba(139,47,201,.5);border-radius:50%;width:34px;height:34px;display:flex;align-items:center;justify-content:center;color:white;font-size:.85rem;cursor:pointer;}
+
+/* Toast */
+.toast{position:fixed;bottom:20px;right:20px;z-index:9000;background:rgba(11,4,23,.95);border:1px solid #8b2fc9;border-radius:3px;padding:11px 16px;display:flex;align-items:center;gap:10px;backdrop-filter:blur(22px);box-shadow:0 0 26px rgba(139,47,201,.4);transform:translateX(115%);transition:transform .3s;font-size:.72rem;color:#d8b4fe;max-width:280px;}
+.toast.show{transform:translateX(0);}
+  </style>
+</head>
+<body>
+
+<div id="nx-dot"></div>
+<div id="nx-ring"></div>
+<div id="themeLayer"></div>
+<canvas id="bgCanvas" style="position:fixed;inset:0;z-index:0;pointer-events:none;"></canvas>
+<div class="crt"></div>
+<div class="vignette"></div>
+
+<!-- TOPBAR -->
+<header class="topbar">
+  <div class="logo-wrap">
+    <span class="logo-text">NEXORA</span>
+    <span class="logo-sub">sanctuary</span>
+  </div>
+  <div class="tp-div"></div>
+  <nav class="tp-nav">
+    <a href="home.html"    class="tn-btn">⌂ home</a>
+    <a href="chat.html"    class="tn-btn">◎ chat</a>
+    <a href="forums.html"  class="tn-btn active">◈ forums</a>
+    <a href="profile.html" class="tn-btn">◇ profile</a>
+    <a href="friends.html" class="tn-btn">♡ friends</a>
+  </nav>
+  <div class="tp-right">
+    <div class="tp-profile">
+      <div class="tp-av" id="topAv">?</div>
+      <div>
+        <div class="tp-name"   id="topName">—</div>
+        <div class="tp-status"><span class="status-dot"></span>online</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="forums-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="forums-sidebar">
+    <div class="sb-section">CATEGORIES</div>
+    <button class="cat-btn active" onclick="selectCat('all',this)"><span class="cat-icon">💬</span>All Posts<span class="cat-count" id="cnt-all">0</span></button>
+    <button class="cat-btn" onclick="selectCat('General',this)"><span class="cat-icon">💜</span>General<span class="cat-count" id="cnt-General">0</span></button>
+    <button class="cat-btn" onclick="selectCat('Anime & Manga',this)"><span class="cat-icon">🌸</span>Anime & Manga<span class="cat-count" id="cnt-Anime">0</span></button>
+    <button class="cat-btn" onclick="selectCat('Gaming',this)"><span class="cat-icon">🎮</span>Gaming<span class="cat-count" id="cnt-Gaming">0</span></button>
+    <button class="cat-btn" onclick="selectCat('Music',this)"><span class="cat-icon">🎵</span>Music<span class="cat-count" id="cnt-Music">0</span></button>
+    <button class="cat-btn" onclick="selectCat('Horror & Mystery',this)"><span class="cat-icon">💀</span>Horror<span class="cat-count" id="cnt-Horror">0</span></button>
+    <button class="cat-btn" onclick="selectCat('Art & Design',this)"><span class="cat-icon">🎨</span>Art & Design<span class="cat-count" id="cnt-Art">0</span></button>
+    <button class="cat-btn" onclick="selectCat('Midnight Talks',this)"><span class="cat-icon">🌙</span>Midnight Talks<span class="cat-count" id="cnt-Midnight">0</span></button>
+    <button class="cat-btn" onclick="selectCat('Programming',this)"><span class="cat-icon">💻</span>Programming<span class="cat-count" id="cnt-Programming">0</span></button>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="forums-main">
+
+    <!-- Category banner -->
+    <div class="cat-banner" id="catBanner">
+      <div class="cat-banner-glow" id="catGlow"></div>
+      <span class="cb-icon" id="cbIcon">💬</span>
+      <div class="cb-name" id="cbName">ALL POSTS</div>
+      <div class="cb-desc" id="cbDesc">browse everything in the void ~ all voices, all stories</div>
+    </div>
+
+    <!-- Create post -->
+    <div class="create-box">
+      <div class="create-head">✦ CREATE POST</div>
+      <div class="create-body">
+        <div class="create-row">
+          <div class="cp-av" id="cpAv">?</div>
+          <input type="text" id="postTitle" placeholder="give your post a title…" style="flex:1"/>
+        </div>
+        <textarea id="postBody" rows="3" placeholder="write something~ ✦" style="margin-bottom:0"></textarea>
+        <!-- Image preview -->
+        <div class="img-preview" id="imgPreview">
+          <img id="imgPreviewImg" src="" alt=""/>
+          <button class="img-preview-close" onclick="clearImg()">✕ remove</button>
+        </div>
+        <div class="cp-foot">
+          <select id="postCat" class="cp-select">
+            <option>General</option>
+            <option>Anime & Manga</option>
+            <option>Gaming</option>
+            <option>Music</option>
+            <option>Horror & Mystery</option>
+            <option>Art & Design</option>
+            <option>Midnight Talks</option>
+            <option>Programming</option>
+          </select>
+          <input type="file" id="imgFile" accept="image/*" style="display:none" onchange="handleImg(event)"/>
+          <button class="cp-attach" onclick="document.getElementById('imgFile').click()">📷 image</button>
+          <button class="cp-submit" onclick="createPost()">📮 publish</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="filter-bar">
+      <div class="feed-title" id="feedTitle">✦ ALL POSTS</div>
+      <div class="filters">
+        <button class="filter-btn active" onclick="setSort('new',this)">newest</button>
+        <button class="filter-btn"        onclick="setSort('top',this)">top liked</button>
+        <button class="filter-btn"        onclick="setSort('mine',this)">mine</button>
+      </div>
+    </div>
+
+    <!-- Feed -->
+    <div id="feedList"></div>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"><span id="toastIcon">✦</span><span id="toastMsg"></span></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
+<script src="nx-deploy.js"></script>
+<script src="posts.js"></script>
+<script>
+/* Cursor */
+(function(){
+  var dot=document.getElementById('nx-dot'),ring=document.getElementById('nx-ring');
+  var rx=-100,ry=-100;
+  document.addEventListener('mousemove',function(e){
+    dot.style.left=e.clientX+'px';dot.style.top=e.clientY+'px';
+    rx+=(e.clientX-rx)*.12;ry+=(e.clientY-ry)*.12;
+    ring.style.left=rx+'px';ring.style.top=ry+'px';
+  });
+})();
+/* Canvas */
+(function(){
+  var c=document.getElementById('bgCanvas'),ctx=c.getContext('2d');
+  var W,H,stars=[];
+  function resize(){W=c.width=window.innerWidth;H=c.height=window.innerHeight;}
+  resize();window.addEventListener('resize',resize);
+  for(var i=0;i<80;i++)stars.push({x:Math.random()*100,y:Math.random()*100,r:Math.random()*1.1+.3,p:Math.random()*6,s:Math.random()*.4+.8});
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    var g=ctx.createRadialGradient(W*.5,H*.3,0,W*.5,H*.3,W*.7);
+    g.addColorStop(0,CANVAS_BG[0]||'rgba(22,8,48,1)');
+    g.addColorStop(.5,CANVAS_BG[1]||'rgba(11,4,23,1)');
+    g.addColorStop(1,'rgba(4,1,10,1)');
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    stars.forEach(function(s){s.p+=.015*s.s;var a=.08+Math.abs(Math.sin(s.p))*.6;ctx.beginPath();ctx.arc(s.x/100*W,s.y/100*H,s.r,0,Math.PI*2);ctx.fillStyle='rgba(255,255,255,'+a+')';ctx.fill();});
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+</script>
+</body>
+</html>

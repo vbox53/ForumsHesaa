@@ -1,0 +1,167 @@
+/* ═══════════════════════════════════════
+   shared.css — NEXORA Cyber Gothic Y2K
+═══════════════════════════════════════ */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&family=VT323&display=swap');
+
+*, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+
+:root {
+  --black:  #04010a;
+  --deep:   #0b0417;
+  --purple: #160830;
+  --mid:    #2d1154;
+  --nv:     #8b2fc9;
+  --bright: #a855f7;
+  --mag:    #d946ef;
+  --pink:   #ec4899;
+  --glow:   #c084fc;
+  --td:     #7c3aed;
+  --tl:     #d8b4fe;
+  --tb:     #f0abfc;
+  --white:  #fdf4ff;
+  --green:  #22c55e;
+  --red:    #ef4444;
+  --br:     rgba(139,47,201,.42);
+  --brb:    rgba(168,85,247,.72);
+  --glass:  rgba(11,4,23,.82);
+  --glass2: rgba(16,5,38,.88);
+  --glass:  rgba(16,5,38,.82);
+  --fd:     'Orbitron', sans-serif;
+  --fm:     'Share Tech Mono', monospace;
+  --fp:     'VT323', monospace;
+  --r:      3px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background:  var(--black);
+  color:       var(--tl);
+  font-family: var(--fm);
+  min-height:  100vh;
+  overflow-x:  hidden;
+  cursor:      auto;
+}
+
+/* Scanline overlay */
+body::before {
+  content:    '';
+  position:   fixed;
+  inset:      0;
+  background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139,47,201,.015) 2px, rgba(139,47,201,.015) 4px);
+  pointer-events: none;
+  z-index:    9000;
+}
+
+/* Custom cursor */
+#nx-cursor-dot {
+  position: fixed; width:8px; height:8px; border-radius:50%;
+  background: var(--mag); box-shadow: 0 0 8px var(--mag), 0 0 20px var(--mag);
+  pointer-events:none; z-index:9999; transform:translate(-50%,-50%);
+  transition: transform .1s; top:0; left:0;
+}
+#nx-cursor-ring {
+  position:fixed; width:26px; height:26px; border-radius:50%;
+  border:1px solid rgba(217,70,239,.55);
+  pointer-events:none; z-index:9998; transform:translate(-50%,-50%);
+  transition: left .08s, top .08s; top:0; left:0;
+}
+
+/* Inputs */
+input, textarea, select {
+  background:  rgba(22,8,48,.85);
+  border:      1px solid var(--br);
+  border-radius: var(--r);
+  color:       var(--tl);
+  font-family: var(--fm);
+  font-size:   .82rem;
+  padding:     9px 12px;
+  width:       100%;
+  outline:     none;
+  transition:  border-color .2s, box-shadow .2s;
+}
+input:focus, textarea:focus, select:focus {
+  border-color: var(--nv);
+  box-shadow:   0 0 12px rgba(139,47,201,.2);
+}
+input::placeholder, textarea::placeholder { color: rgba(124,58,237,.4); }
+
+/* Buttons */
+.btn-primary {
+  padding:       10px 20px;
+  background:    linear-gradient(135deg, var(--nv), var(--mag));
+  border:        none;
+  border-radius: var(--r);
+  color:         var(--white);
+  font-family:   var(--fd);
+  font-size:     .68rem;
+  font-weight:   700;
+  letter-spacing: .14em;
+  cursor:        auto;
+  transition:    opacity .2s, box-shadow .2s;
+  box-shadow:    0 0 14px rgba(139,47,201,.35);
+}
+.btn-primary:hover    { opacity:.88; box-shadow: 0 0 22px rgba(217,70,239,.5); }
+.btn-primary:disabled { opacity:.5; }
+
+.btn-ghost {
+  padding:       8px 16px;
+  background:    rgba(139,47,201,.12);
+  border:        1px solid var(--br);
+  border-radius: var(--r);
+  color:         var(--tl);
+  font-family:   var(--fm);
+  font-size:     .72rem;
+  cursor:        auto;
+  transition:    all .2s;
+}
+.btn-ghost:hover { background:rgba(139,47,201,.22); border-color:var(--nv); }
+
+/* Card */
+.card {
+  background:    var(--glass);
+  border:        1px solid var(--br);
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  position:      relative;
+  overflow:      hidden;
+}
+.card::before {
+  content:    '';
+  position:   absolute;
+  top:0; left:0; right:0; height:1px;
+  background: linear-gradient(90deg, transparent, var(--nv), transparent);
+  opacity:    .6;
+}
+
+/* Panel header */
+.panel-hd {
+  font-family:    var(--fd);
+  font-size:      .62rem;
+  font-weight:    700;
+  color:          var(--nv);
+  letter-spacing: .22em;
+  padding:        13px 16px 9px;
+  border-bottom:  1px solid rgba(139,47,201,.18);
+  display:        flex;
+  align-items:    center;
+  gap:            7px;
+}
+
+/* Status dot */
+.dot-online {
+  width:7px; height:7px; border-radius:50%;
+  background: var(--green); box-shadow: 0 0 6px var(--green);
+  display: inline-block;
+}
+
+/* Toast */
+.toast {
+  position:fixed; bottom:20px; right:20px; z-index:8000;
+  background:var(--glass); border:1px solid var(--nv); border-radius:var(--r);
+  padding:11px 16px; display:flex; align-items:center; gap:10px;
+  backdrop-filter:blur(22px); box-shadow:0 0 24px rgba(139,47,201,.35);
+  transform:translateX(115%); transition:transform .3s;
+  font-size:.72rem; color:var(--tl); max-width:280px;
+}
+.toast.show { transform:translateX(0); }
